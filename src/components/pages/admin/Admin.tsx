@@ -8,6 +8,8 @@ export interface INewtask {
   _id?: number;
   quantity: number;
 }
+export type IOrder = IResponse;
+
 export interface IResponse {
   success: boolean;
   current_page: number;

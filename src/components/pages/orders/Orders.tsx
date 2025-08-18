@@ -1,20 +1,12 @@
 import { useEffect, useState } from "react";
 import "./Orders.scss";
-import { IResponse } from "../admin/Admin";
-
-export interface IOrder {
-  _id: string;
-  name: string;
-  url: string;
-  number: number;
-  quantity: number;
-}
+import { INewtask } from "../admin/Admin";
 
 const Orders = () => {
-  const [orders, setOrders] = useState<IResponse[]>([]);
+  const [orders, setOrders] = useState<INewtask[]>([]);
 
   useEffect(() => {
-    const data: IOrder[] = JSON.parse(localStorage.getItem("orders") || "[]");
+    const data: INewtask[] = JSON.parse(localStorage.getItem("orders") || "[]");
     setOrders(data);
   }, []);
 
@@ -49,19 +41,23 @@ const Orders = () => {
       <div className="container">
         <h1>MY ORDERS</h1>
         <div className="orders">
-          {orders?.map((el) => (
-            <div key={el._id} className="orders--nav">
-              <img src={el?.url} alt={el.name} />
+          {orders?.map((order) => (
+            <div key={order._id!} className="orders--nav">
+              <img src={order.url} alt={order.name} />
               <div className="orders--nav__card">
-                <h2>{el.name}</h2>
-                <h3>{el.number}$</h3>
+                <h2>{order.name}</h2>
+                <h3>{order.number}$</h3>
               </div>
               <div className="orders--nav__price">
-                <h2 onClick={() => deleteOrder(el._id)}>delete order</h2>
+                <h2 onClick={() => deleteOrder(order._id!)}>delete order</h2>
                 <div className="orders--nav__price--quantity">
-                  <button onClick={() => decreaseQuantity(el._id)}>-</button>
-                  <h1>{el.quantity}</h1>
-                  <button onClick={() => increaseQuantity(el._id)}>+</button>
+                  <button onClick={() => decreaseQuantity(order._id!)}>
+                    -
+                  </button>
+                  <h1>{order.quantity}</h1>
+                  <button onClick={() => increaseQuantity(order._id!)}>
+                    +
+                  </button>
                 </div>
               </div>
             </div>
